@@ -14,10 +14,6 @@ export class Userprofile {
   private userProfileService = inject(UserProfile);
   userData!: Object;
 
-  constructor() {
-    this.getUserProfile();
-  }
-
   getUserProfile() {
     this.userProfileService.getUserProfile().subscribe({
       next:(data)=>{

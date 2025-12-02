@@ -37,6 +37,7 @@ export class Login implements OnInit{
        next:(data)=>{
         // console.log(data.access_token,"access_token");
         localStorage.setItem("authenticationToken",data.access_token);
+        localStorage.setItem("refreshToken",data.refresh_token);
         this.loadUserProfileComponent();
       },
       error:(err) =>{
@@ -48,7 +49,7 @@ export class Login implements OnInit{
     })
   }
 
-  async loadUserProfileComponent() { debugger;
+  async loadUserProfileComponent() {
         const {Userprofile} = await import("../../UserProfile/userprofile/userprofile");
         this.userProfileContainer.createComponent(Userprofile)
     
